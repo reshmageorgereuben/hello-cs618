@@ -6,13 +6,19 @@ import { createPost } from '../api/posts.js'
 
 
 export function CreatePost() {
+
+  const queryClient = useQueryClient()
+
+
   const [title, setTitle] = useState('')
   const [author, setAuthor] = useState('')
   const [contents, setContents] = useState('')
 
     const createPostMutation = useMutation({
     mutationFn: () => createPost({ title, author, contents }),
-    onSuccess: () => queryClient.invalidateQueries(['posts']),
+    onSuccess: () => queryClient.invalidateQueries({
+      queryKey: ["posts"],
+    }),
   })
 
     const handleSubmit = (e) => {
