@@ -59,4 +59,4 @@ await post.save()
 //   $set: { title: 'Hello again, Mongoose!' },
 // })
 const posts = await Post.find()
-// console.log(posts)
+console.log(posts)

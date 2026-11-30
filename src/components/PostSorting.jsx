@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types'
-export function PostSorting({ fields = [], value, onChange, orderValue, onOrderChange }) {
+export function PostSorting({ fields = [], onChange, orderValue, onOrderChange }) {
   return (
     <div>
       <label htmlFor='sortBy'>Sort By: </label>
