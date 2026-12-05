@@ -18,8 +18,11 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: google-github-actions/auth@v1
         with:
-          service_account: ${{ secrets.GOOGLECLOUD_SERVICE_ACCOUNT }}
           credentials_json: ${{ secrets.GOOGLECLOUD_CREDENTIALS }}
+      - name: Verify Google Cloud identity
+        run: |
+          gcloud auth list
+          gcloud config get-value project
       - name: Build and push backend image
         uses: docker/build-push-action@v4
         with:
