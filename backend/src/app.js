@@ -1,7 +1,11 @@
 //setting the routes
 
 import express from "express";
+
 import { postsRoutes } from "./routes/posts.js";
+import { userRoutes } from './routes/users.js'
+
+
 import bodyParser from "body-parser";
 import cors from 'cors'
 
@@ -13,6 +17,7 @@ app.use(cors())
 // ))
 
 postsRoutes(app);
+userRoutes(app)
 
 // home page route
 app.get("/", (req, res) => {

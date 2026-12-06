@@ -2,7 +2,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { createPost } from '../api/posts.js'
-
+import { useAuth } from '../contexts/AuthContext.jsx'
 
 
 export function CreatePost() {
@@ -11,11 +11,13 @@ export function CreatePost() {
 
 
   const [title, setTitle] = useState('')
-  const [author, setAuthor] = useState('')
+  //const [author, setAuthor] = useState('')
   const [contents, setContents] = useState('')
+const [token] = useAuth()
+// REMOVE author
 
     const createPostMutation = useMutation({
-    mutationFn: () => createPost({ title, author, contents }),
+    mutationFn: () => createPost(token, { title, contents }),
     onSuccess: () => queryClient.invalidateQueries({
       queryKey: ["posts"],
     }),
@@ -26,7 +28,7 @@ export function CreatePost() {
     createPostMutation.mutate()
   }
 
-
+  if (!token) return <div>Please log in to create new posts.</div>
   return (
     <form onSubmit={handleSubmit}>
       <div>
@@ -36,12 +38,12 @@ export function CreatePost() {
  />
       </div>
       <br />
-      <div>
+      {/* <div>
         <label htmlFor='create-author'>Author: </label>
         <input type='text' name='create-author' id='createauthor' value={author}
           onChange={(e) => setAuthor(e.target.value)}
 />
-      </div>
+      </div> */}
       <br />
       <textarea  value={contents}
         onChange={(e) => setContents(e.target.value)}

@@ -14,10 +14,12 @@
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",
     "dotenv": "^18.0.10",
+    "jwt-decode": "^4.0.0",
     "mongodb": "^6.3.0",
     "mongoose": "^8.0.2",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.21.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^18.4.3",
