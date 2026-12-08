@@ -6,10 +6,10 @@ import { PostSorting } from '../components/PostSorting.jsx'
 import { Header } from '../components/Header.jsx'
 import { useQuery } from '@tanstack/react-query'
 import { getPosts } from '../api/posts.js'
-
+// import PropTypes from 'prop-types'
 import{ useState }  from 'react'
 
-
+import { Helmet } from 'react-helmet-async'
 
 export function Blog() {
 
@@ -20,11 +20,22 @@ const [sortOrder, setSortOrder] = useState('descending')
   const postsQuery = useQuery({
     queryKey: ['posts', {author, sortBy, sortOrder}],
     queryFn: () => getPosts({author, sortBy, sortOrder}),
+    
   })
   const posts = postsQuery.data ?? []
 
   return (
     <div style={{ padding: 8 }}>
+            <Helmet>
+              
+        <title>Full-Stack React Blog</title>
+        <meta
+          name='description'
+          content='A blog full of articles about full-stack React development.'
+        />
+
+      </Helmet>
+
       <Header />
       <br />
       <hr />
@@ -45,3 +56,13 @@ const [sortOrder, setSortOrder] = useState('descending')
     </div>
   )
 }
+// Blog.propTypes = {
+//   // initialData: PropTypes.shape(PostList.propTypes.posts),
+//     initialData: PropTypes.arrayOf(
+//     PropTypes.shape(PostList.propTypes.posts)
+//   ),
+// }
+ 
+// Blog.propTypes = {
+//   initialData: PostList.propTypes.posts,
+// }
