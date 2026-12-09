@@ -10,14 +10,18 @@ export async function createUser({ username, password }) {
 }
 
 export async function loginUser({ username, password }) {
+  console.log(username, password);
   const user = await User.findOne({ username })
+   console.log(user.username);
   if (!user) {
     throw new Error('invalid username!')
   }
+   console.log(user.username);
   const isPasswordCorrect = await bcrypt.compare(password, user.password)
   if (!isPasswordCorrect) {
     throw new Error('invalid password!')
   }
+   console.log(isPasswordCorrect);
   const token = jwt.sign({ sub: user._id }, process.env.JWT_SECRET, {
     expiresIn: '24h',
   })

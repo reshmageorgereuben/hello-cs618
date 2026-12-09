@@ -25,6 +25,9 @@ async function createDevServer() {
         .set({ "Content-Type": "application/xml" })
         .end(sitemap);
     }
+    if (req.originalUrl === "/.well-known/appspecific/com.chrome.devtools.json") {
+  return res.status(404).end();
+}
 
     
     try {
